@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Day Invitation - IISJ</title>
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --grass-green: #4CAF50;
+            --sun-yellow: #FFD700;
+            --earth-brown: #8B4513;
+            --flower-pink: #FF69B4;
+        }
+
+        body {
+            background-color: #f0fdf4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+        }
+
+        .card-container {
+            width: 380px;
+            height: 580px;
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* FRONT FACE */
+        .card-front {
+            background: linear-gradient(to bottom, var(--sky-blue) 0%, #fff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .sun {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 50px;
+            animation: rotate 10s linear infinite;
+        }
+
+        .school-logo {
+            background: #1e3d59;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .invitation-text {
+            color: var(--earth-brown);
+            margin: 20px 0;
+        }
+
+        .invitation-text h3 {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .main-heading {
+            font-size: 2.8rem;
+            color: var(--grass-green);
+            text-shadow: 2px 2px 0px #fff;
+            margin: 10px 0;
+        }
+
+        .date-badge {
+            background: var(--sun-yellow);
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            color: var(--earth-brown);
+        }
+
+        .flip-hint {
+            margin-top: auto;
+            font-size: 0.9rem;
+            color: #555;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* BACK FACE */
+        .card-back {
+            background: #fff;
+            transform: rotateY(180deg);
+            padding: 20px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back-header {
+            background: var(--grass-green);
+            color: white;
+            margin: -20px -20px 15px -20px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .activity-item {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .activity-item::before {
+            content: '🌱';
+            position: absolute;
+            left: 0;
+        }
+
+        .activity-item strong {
+            color: var(--grass-green);
+            display: block;
+        }
+
+        .special-note {
+            background: #fff9c4;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--sun-yellow);
+            margin: 10px 0;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--grass-green);
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <div class="card" id="card">
+        <div class="card-face card-front">
+            <div class="sun">☀️</div>
+            <div class="school-logo">International indian school,Jeddah</div>
+            
+            <div class="invitation-text">
+                <h3>The Headmistress & EVS Dept</h3>
+                <p>I & II G.S.</p>
+                <h3>Cordially Invite</h3>
+                <h2 style="color: #1e3d59; font-size: 1.1rem;">The Principal i/c & Vice Principal</h2>
+            </div>
+
+            <h1 class="main-heading">EARTH DAY<br>2026</h1>
+            
+            <div class="date-badge">Wednesday, 22nd April</div>
+
+            <div class="flip-hint">Click to see Activities ↻</div>
+            
+            <div style="font-size: 40px; margin-top: 10px;">🌍🦋🌸</div>
+        </div>
+
+        <div class="card-face card-back">
+            <div class="back-header">
+                <h2 style="margin:0">Event Highlights</h2>
+            </div>
+            
+            <div class="activity-list">
+                <div class="activity-item">
+                    <strong>Handprint Earth Art</strong>
+                    Collaborative art using flower, butterfly, and bird cutouts.
+                </div>
+                <div class="activity-item">
+                    <strong>Germination Awareness</strong>
+                    Discovering the magic of seeds and plant life.
+                </div>
+                <div class="activity-item">
+                    <strong>Best Out of Waste</strong>
+                    Gallery of creative items made from recycled materials.
+                </div>
+            </div>
+
+            <div class="special-note">
+                <strong>Special Initiative:</strong><br>
+                "No Plastic Lunch Day" — Join hands to save our planet!
+            </div>
+
+            <div class="footer">
+                <strong>Warm Regards,</strong><br>
+                H.M. & Staff (I & II G.S)
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('card').addEventListener('click', function() {
+        this.classList.toggle('flipped');
+    });
+</script>
+
+</body>
+</html>
